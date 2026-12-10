@@ -2,868 +2,1455 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#142D4B">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101d35">
+<title>Leaderboard | Teras Tahfizh Bandung</title>
 
-  <title>Leaderboard Santri | Teras Tahfizh Bandung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <meta name="description" content="Papan peringkat, perjalanan hafalan, dan achievement badges santri Teras Tahfizh Bandung.">
+<style>
+:root {
+  --navy:#101d35;
+  --navy2:#1d3455;
+  --gold:#d6ad62;
+  --gold-light:#f5e8c9;
+  --cream:#f8f7f2;
+  --white:#fff;
+  --text:#293449;
+  --muted:#8792a3;
+  --border:#ebe9e2;
+  --green:#26836a;
+  --shadow:0 8px 30px rgba(16,29,53,.06);
+  --radius:18px;
+}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+* {box-sizing:border-box;margin:0;padding:0}
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+html {scroll-behavior:smooth}
 
-  <link rel="stylesheet" href="/style.css">
+body {
+  font-family:'DM Sans',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+}
+
+button,input,select {font:inherit}
+button {cursor:pointer}
+a {text-decoration:none}
+
+.app {min-height:100vh}
+
+/* SIDEBAR */
+
+.sidebar {
+  position:fixed;
+  left:0;
+  top:0;
+  bottom:0;
+  width:250px;
+  background:var(--navy);
+  color:white;
+  padding:28px 19px;
+  display:flex;
+  flex-direction:column;
+  z-index:100;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:4px 8px 35px;
+}
+
+.brand-logo {
+  width:46px;
+  height:46px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#f5dfaa,#bd8b3c);
+  color:var(--navy);
+  border-radius:14px;
+  font-size:25px;
+}
+
+.brand-name {
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  line-height:1.4;
+}
+
+.brand-name small {
+  display:block;
+  color:var(--gold);
+  font-family:'DM Sans',sans-serif;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.nav-label {
+  color:#8291aa;
+  font-size:10px;
+  letter-spacing:2px;
+  font-weight:800;
+  padding:10px 12px;
+}
+
+.nav-link {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  color:#c1cada;
+  padding:13px 14px;
+  border-radius:11px;
+  margin-bottom:5px;
+  font-size:12px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background:rgba(214,173,98,.15);
+  color:var(--gold-light);
+}
+
+.nav-icon {
+  width:22px;
+  text-align:center;
+  font-size:17px;
+}
+
+.sidebar-bottom {
+  margin-top:auto;
+  color:#8291aa;
+  font-size:10px;
+  line-height:1.8;
+  padding:15px 10px;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+
+/* MAIN */
+
+.main {
+  margin-left:250px;
+  padding:27px 38px 45px;
+  max-width:1700px;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+  gap:12px;
+}
+
+.breadcrumb {
+  color:var(--muted);
+  font-size:12px;
+}
+
+.breadcrumb strong {color:var(--navy)}
+
+.status {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:9px 14px;
+  font-size:10px;
+  font-weight:700;
+}
+
+.status-dot {
+  width:7px;
+  height:7px;
+  background:var(--green);
+  border-radius:50%;
+}
+
+/* HERO */
+
+.hero {
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(120deg,#101d35,#263f62);
+  border-radius:24px;
+  padding:43px;
+  min-height:245px;
+  color:white;
+  margin-bottom:30px;
+}
+
+.hero:after {
+  content:"۞";
+  position:absolute;
+  right:45px;
+  top:-95px;
+  font-size:340px;
+  color:rgba(214,173,98,.08);
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+  max-width:650px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:16px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(30px,4vw,43px);
+  line-height:1.2;
+  margin-bottom:13px;
+}
+
+.hero p {
+  color:#cbd4e0;
+  font-size:13px;
+  line-height:1.9;
+  max-width:530px;
+}
+
+.hero-motto {
+  color:var(--gold-light);
+  font-size:11px;
+  margin-top:20px;
+  letter-spacing:1px;
+}
+
+/* SECTION */
+
+.section {
+  margin-bottom:34px;
+  scroll-margin-top:25px;
+}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:19px;
+  gap:12px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:24px;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+
+/* STATISTICS */
+
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+  margin-bottom:32px;
+}
+
+.stat-card {
+  background:white;
+  padding:22px;
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+.stat-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:15px;
+}
+
+.stat-label {
+  color:var(--muted);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.8px;
+}
+
+.stat-icon {
+  width:40px;
+  height:40px;
+  background:#f8f2e5;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  font-size:19px;
+}
+
+.stat-value {
+  color:var(--navy);
+  font-size:29px;
+  font-weight:800;
+}
+
+.stat-note {
+  color:#a1aab6;
+  font-size:10px;
+  margin-top:5px;
+}
+
+/* LEADERBOARD */
+
+.tabs {
+  display:flex;
+  gap:6px;
+  padding:5px;
+  background:#eceae3;
+  border-radius:12px;
+  width:fit-content;
+  margin-bottom:18px;
+}
+
+.tab {
+  border:0;
+  padding:11px 23px;
+  border-radius:9px;
+  background:transparent;
+  color:#7f899a;
+  font-size:12px;
+  font-weight:700;
+}
+
+.tab.active {
+  background:var(--navy);
+  color:white;
+}
+
+.filters {
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+  flex-wrap:wrap;
+}
+
+.filters input,
+.filters select {
+  border:1px solid var(--border);
+  background:white;
+  border-radius:10px;
+  padding:12px 15px;
+  font-size:12px;
+  outline:none;
+  color:var(--text);
+}
+
+.filters input {
+  flex:1;
+  min-width:180px;
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color:var(--gold);
+}
+
+/* PODIUM */
+
+.podium {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:15px;
+  align-items:end;
+  margin:22px 0 30px;
+}
+
+.podium-card {
+  text-align:center;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px 10px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+
+.podium-card.first {
+  border:2px solid var(--gold);
+  padding-top:31px;
+  padding-bottom:31px;
+  background:linear-gradient(180deg,#fffdf8,#fff);
+}
+
+.medal {
+  font-size:34px;
+  margin-bottom:12px;
+}
+
+.podium-name {
+  font-size:13px;
+  font-weight:800;
+  color:var(--navy);
+  overflow-wrap:anywhere;
+}
+
+.podium-class {
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+}
+
+.podium-points {
+  font-size:18px;
+  font-weight:800;
+  color:#b58a43;
+  margin-top:12px;
+}
+
+/* TABLE */
+
+.table-wrap {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+
+.table-scroll {overflow-x:auto}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:600px;
+}
+
+th {
+  text-align:left;
+  background:#f7f6f1;
+  padding:16px 19px;
+  color:#8792a3;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+td {
+  padding:16px 19px;
+  border-top:1px solid #f0efe9;
+  font-size:12px;
+}
+
+tbody tr:hover {background:#fcfaf5}
+
+.rank {
+  color:var(--navy);
+  font-weight:800;
+}
+
+.student-name {
+  color:var(--navy);
+  font-weight:700;
+}
+
+.points {
+  color:#b58a43;
+  font-weight:800;
+}
+
+.empty {
+  text-align:center;
+  padding:35px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* BADGES */
+
+.badge-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+}
+
+.badge-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:22px 13px;
+  text-align:center;
+  transition:.2s;
+}
+
+.badge-card:hover {
+  transform:translateY(-4px);
+  box-shadow:var(--shadow);
+}
+
+.badge-icon {
+  width:58px;
+  height:58px;
+  margin:0 auto 13px;
+  background:#f8f2e5;
+  border-radius:18px;
+  display:grid;
+  place-items:center;
+  font-size:28px;
+}
+
+.badge-card h3 {
+  color:var(--navy);
+  font-size:12px;
+  margin-bottom:7px;
+}
+
+.badge-card p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.7;
+}
+
+/* MISSION */
+
+.mission-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:25px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.mission-icon {
+  width:57px;
+  height:57px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  background:#f8f2e5;
+  font-size:27px;
+}
+
+.mission-info {flex:1}
+
+.mission-info h3 {
+  color:var(--navy);
+  font-size:14px;
+  margin-bottom:6px;
+}
+
+.mission-info p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.progress-track {
+  height:9px;
+  background:#eeece5;
+  border-radius:20px;
+  margin-top:14px;
+  overflow:hidden;
+}
+
+.progress-fill {
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,#b8893f,#ebd091);
+  border-radius:20px;
+  transition:width .4s;
+}
+
+.mission-count {
+  color:#b58a43;
+  font-weight:800;
+  font-size:12px;
+  white-space:nowrap;
+}
+
+/* GUIDE */
+
+.guide-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.guide-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:21px;
+}
+
+.guide-card span {font-size:25px}
+
+.guide-card h3 {
+  color:var(--navy);
+  font-size:13px;
+  margin:12px 0 7px;
+}
+
+.guide-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+
+/* FOOTER */
+
+.footer {
+  border-top:1px solid var(--border);
+  padding-top:22px;
+  margin-top:40px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.8;
+}
+
+.loading {
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.error-message {
+  background:#fff1ee;
+  color:#a74435;
+  border:1px solid #f3d3cc;
+  border-radius:12px;
+  padding:14px;
+  font-size:11px;
+  line-height:1.7;
+  margin-bottom:17px;
+}
+
+/* MOBILE */
+
+@media(max-width:1050px) {
+  .sidebar {width:215px}
+  .main {
+    margin-left:215px;
+    width:calc(100% - 215px);
+    padding:24px;
+  }
+  .badge-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:720px) {
+  .sidebar {
+    top:auto;
+    bottom:0;
+    width:100%;
+    height:68px;
+    padding:7px 5px;
+    flex-direction:row;
+    justify-content:space-around;
+    border-top:1px solid rgba(255,255,255,.1);
+  }
+
+  .brand,.nav-label,.sidebar-bottom {display:none}
+
+  .nav-link {
+    flex:1;
+    flex-direction:column;
+    gap:3px;
+    padding:7px 3px;
+    margin:0;
+    font-size:9px;
+    justify-content:center;
+  }
+
+  .nav-icon {font-size:18px}
+
+  .main {
+    margin-left:0;
+    width:100%;
+    padding:18px 14px 90px;
+  }
+
+  .topbar {margin-bottom:17px}
+
+  .hero {
+    padding:28px 22px;
+    min-height:210px;
+    border-radius:19px;
+  }
+
+  .hero h1 {font-size:29px}
+  .hero:after {right:-40px;font-size:220px}
+
+  .stats {grid-template-columns:1fr;gap:10px}
+
+  .stat-card {padding:16px 18px}
+  .stat-value {font-size:24px}
+
+  .podium {gap:7px}
+  .podium-card {padding:17px 5px}
+  .podium-card.first {padding-top:23px;padding-bottom:23px}
+  .podium-name {font-size:10px}
+  .podium-points {font-size:14px}
+  .medal {font-size:27px}
+
+  .badge-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .badge-card {padding:17px 9px}
+
+  .mission-card {padding:17px;gap:11px;align-items:flex-start}
+  .mission-icon {width:43px;height:43px;font-size:21px}
+  .mission-count {font-size:10px}
+
+  .guide-grid {grid-template-columns:1fr}
+
+  .footer {flex-direction:column}
+}
+</style>
 </head>
 
 <body>
 
 <div class="app">
 
-  <!-- ================= SIDEBAR ================= -->
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-logo">۞</div>
+    <div class="brand-name">
+      TERAS TAHFIZH
+      <small>BANDUNG</small>
+    </div>
+  </div>
 
-  <aside class="sidebar">
+  <div class="nav-label">MENU UTAMA</div>
 
-    <div class="brand">
-      <div class="brand-icon">✦</div>
+  <a href="#beranda" class="nav-link active">
+    <span class="nav-icon">⌂</span>Beranda
+  </a>
 
+  <a href="#leaderboard" class="nav-link">
+    <span class="nav-icon">🏆</span>Leaderboard
+  </a>
+
+  <a href="#badges" class="nav-link">
+    <span class="nav-icon">🎖️</span>Achievement
+  </a>
+
+  <a href="#misi" class="nav-link">
+    <span class="nav-icon">🚩</span>Misi Tahfizh
+  </a>
+
+  <a href="#panduan" class="nav-link">
+    <span class="nav-icon">📖</span>Panduan
+  </a>
+
+  <div class="sidebar-bottom">
+    Mengukir Karakter Imani Sedari Dini.
+    <br><br>
+    © 2026 Teras Tahfizh Bandung
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="topbar">
+    <div class="breadcrumb">
+      Teras Tahfizh / <strong>Dashboard Santri</strong>
+    </div>
+    <div class="status">
+      <span class="status-dot"></span>
+      Achievement System
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="beranda">
+    <div class="hero-content">
+      <div class="eyebrow">TERAS TAHFIZH BANDUNG</div>
+
+      <h1>
+        Perjalanan Kebaikan<br>
+        Para Penjaga Al-Qur'an
+      </h1>
+
+      <p>
+        Setiap ayat yang dihafal, setiap adab yang dijaga,
+        dan setiap langkah kebaikan adalah prestasi
+        yang layak diapresiasi.
+      </p>
+
+      <div class="hero-motto">
+        ✦ Mengukir Karakter Imani Sedari Dini ✦
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERBOARD -->
+  <section class="section" id="leaderboard">
+
+    <div class="section-heading">
       <div>
-        <h2>Teras Tahfizh</h2>
-        <p>Bandung</p>
+        <h2>Leaderboard Santri</h2>
+        <p>Apresiasi untuk setiap proses dan pencapaian santri.</p>
       </div>
     </div>
 
-    <nav class="navigation" aria-label="Navigasi utama">
+    <div class="tabs">
+      <button class="tab active" id="tabIkhwan"
+        onclick="changeGender('IKHWAN')">
+        ♂ Ikhwan
+      </button>
 
-      <a href="#beranda" class="nav-item active">
-        <span>⌂</span>
-        Beranda
-      </a>
-
-      <a href="#leaderboard" class="nav-item">
-        <span>🏆</span>
-        Leaderboard
-      </a>
-
-      <a href="#badges" class="nav-item">
-        <span>🏅</span>
-        Achievement Badges
-      </a>
-
-      <a href="#misi" class="nav-item">
-        <span>🗺️</span>
-        Misi Tahfizh
-      </a>
-
-      <a href="#panduan" class="nav-item">
-        <span>📖</span>
-        Panduan
-      </a>
-
-    </nav>
-
-    <div class="sidebar-bottom">
-
-      <div class="quran-decoration">﷽</div>
-
-      <p>
-        Mengukir Karakter<br>
-        Imani Sedari Dini
-      </p>
-
-      <small>
-        TERAS TAHFIZH BANDUNG<br>
-        2026/2027
-      </small>
-
+      <button class="tab" id="tabAkhwat"
+        onclick="changeGender('AKHWAT')">
+        ♀ Akhwat
+      </button>
     </div>
 
-  </aside>
+    <div class="filters">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Cari nama santri..."
+        oninput="render()">
 
+      <select id="classFilter" onchange="render()">
+        <option value="">Semua Kelas</option>
+      </select>
+    </div>
 
-  <!-- ================= MAIN CONTENT ================= -->
+    <div id="errorBox"></div>
 
-  <main class="main-content" id="beranda">
+    <!-- STATISTICS -->
+    <div class="stats">
 
-
-    <!-- HEADER -->
-
-    <header class="topbar">
-
-      <div>
-
-        <p class="eyebrow">
-          بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
-        </p>
-
-        <h1>
-          Leaderboard <span>Santri</span>
-        </h1>
-
-        <p class="subtitle">
-          Perjalanan kecil menuju generasi Qur'ani.
-        </p>
-
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">TOTAL SANTRI</span>
+          <span class="stat-icon">👥</span>
+        </div>
+        <div class="stat-value" id="totalStudents">0</div>
+        <div class="stat-note">Santri aktif</div>
       </div>
 
-      <div class="topbar-right">
-
-        <div class="year-label">
-
-          <span>🕌</span>
-
-          <div>
-            <small>Tahun Ajaran</small>
-            <strong>2026/2027</strong>
-          </div>
-
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">TOTAL POIN</span>
+          <span class="stat-icon">⭐</span>
         </div>
-
-        <button
-          type="button"
-          class="refresh-btn"
-          id="refreshBtn"
-          title="Perbarui data"
-          aria-label="Perbarui data">
-
-          ↻
-
-        </button>
-
+        <div class="stat-value" id="totalPoints">0</div>
+        <div class="stat-note">Akumulasi poin</div>
       </div>
 
-    </header>
-
-
-    <!-- HERO BANNER -->
-
-    <section class="hero-banner">
-
-      <span class="hero-label">
-        TERAS TAHFIZH ADVENTURE
-      </span>
-
-      <h2>
-        Setiap Ayat adalah Perjalanan.
-      </h2>
-
-      <p>
-        Setiap hafalan adalah pencapaian.
-        Setiap usaha adalah kebaikan.
-        Mari tumbuh bersama Al-Qur'an,
-        membangun karakter imani sejak dini.
-      </p>
-
-    </section>
-
-
-    <!-- FILTER SANTRI -->
-
-    <section class="category-section">
-
-      <div class="section-heading">
-
-        <div>
-
-          <p class="section-kicker">
-            SANTRI CATEGORY
-          </p>
-
-          <h2>
-            Pilih Kategori Santri
-          </h2>
-
-          <p>
-            Leaderboard Ikhwan dan Akhwat ditampilkan terpisah.
-          </p>
-
+      <div class="stat-card">
+        <div class="stat-top">
+          <span class="stat-label">SANTRI BERPRESTASI</span>
+          <span class="stat-icon">🏆</span>
         </div>
-
+        <div class="stat-value" id="topStudents">0</div>
+        <div class="stat-note">Santri dengan perolehan poin</div>
       </div>
 
-
-      <div class="gender-tabs">
-
-        <button
-          type="button"
-          class="gender-tab active"
-          data-gender="IKHWAN"
-          id="tabIkhwan"
-          aria-pressed="true">
-
-          👦 IKHWAN
-
-        </button>
-
-        <button
-          type="button"
-          class="gender-tab"
-          data-gender="AKHWAT"
-          id="tabAkhwat"
-          aria-pressed="false">
-
-          👧 AKHWAT
-
-        </button>
-
-      </div>
-
-
-      <!-- FILTER KELAS -->
-
-      <div class="filter-panel">
-
-        <div class="filter-title">
-
-          <span>🎯</span>
-
-          <div>
-
-            <h3>Perjalanan Kelas</h3>
-
-            <p>
-              Pilih kelas untuk melihat pencapaian santri.
-            </p>
-
-          </div>
-
-        </div>
-
-        <div class="filters">
-
-          <select
-            id="classFilter"
-            aria-label="Pilih kelas">
-
-            <option value="SEMUA">
-              Semua Kelas
-            </option>
-
-          </select>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- STATISTIK -->
-
-    <section class="stats-grid" aria-label="Statistik santri">
-
-      <article class="stat-card">
-
-        <div class="stat-icon gold">
-          👥
-        </div>
-
-        <div>
-
-          <p>Total Santri</p>
-
-          <h2 id="totalStudents">
-            0
-          </h2>
-
-          <small>Santri aktif</small>
-
-        </div>
-
-      </article>
-
-
-      <article class="stat-card">
-
-        <div class="stat-icon green">
-          ⭐
-        </div>
-
-        <div>
-
-          <p>Total Poin</p>
-
-          <h2 id="totalPoints">
-            0
-          </h2>
-
-          <small>Akumulasi pencapaian</small>
-
-        </div>
-
-      </article>
-
-
-      <article class="stat-card">
-
-        <div class="stat-icon blue">
-          🏆
-        </div>
-
-        <div>
-
-          <p>Santri Terbaik</p>
-
-          <h2 id="topStudent">
-            -
-          </h2>
-
-          <small>Peringkat pertama</small>
-
-        </div>
-
-      </article>
-
-    </section>
-
+    </div>
 
     <!-- PODIUM -->
-
-    <section
-      class="section"
-      id="podiumSection">
-
-      <div class="section-heading">
-
-        <div>
-
-          <p class="section-kicker">
-            THE CHAMPIONS
-          </p>
-
-          <h2>
-            Para Penjaga Kalam-Nya
-          </h2>
-
-          <p>
-            Tiga santri dengan pencapaian tertinggi
-            pada kategori yang dipilih.
-          </p>
-
-        </div>
-
-        <span class="trophy-decoration">
-          🏆
-        </span>
-
+    <div class="section-heading">
+      <div>
+        <h2>Top Achievement</h2>
+        <p>Tiga peringkat tertinggi.</p>
       </div>
+    </div>
 
+    <div class="podium" id="podium">
+      <div class="loading">Menunggu data santri...</div>
+    </div>
 
-      <div
-        class="podium"
-        id="podium"
-        aria-live="polite">
-
-        <div class="loading-state">
-          Memuat peringkat santri...
-        </div>
-
+    <!-- TABLE -->
+    <div class="section-heading">
+      <div>
+        <h2>Daftar Peringkat</h2>
+        <p>Peringkat berdasarkan total poin.</p>
       </div>
+    </div>
 
-    </section>
-
-
-    <!-- LEADERBOARD -->
-
-    <section
-      class="section leaderboard-section"
-      id="leaderboard">
-
-      <div class="section-heading">
-
-        <div>
-
-          <p class="section-kicker">
-            STUDENT RANKING
-          </p>
-
-          <h2>
-            Papan Peringkat Santri
-          </h2>
-
-          <p>
-            Setiap langkah kecil adalah pencapaian besar.
-          </p>
-
-        </div>
-
-      </div>
-
-
-      <!-- PENCARIAN -->
-
-      <div class="table-toolbar">
-
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="🔍 Cari nama santri..."
-          aria-label="Cari nama santri">
-
-        <span id="rankingCount">
-          0 santri
-        </span>
-
-      </div>
-
-
-      <!-- TABEL -->
-
-      <div class="table-container">
-
+    <div class="table-wrap">
+      <div class="table-scroll">
         <table>
-
           <thead>
-
             <tr>
-              <th scope="col">Rank</th>
-              <th scope="col">Nama Santri</th>
-              <th scope="col">Kategori</th>
-              <th scope="col">Kelas</th>
-              <th scope="col">Total Poin</th>
+              <th>Rank</th>
+              <th>Nama Santri</th>
+              <th>Kelas</th>
+              <th>Total Poin</th>
+              <th>Achievement</th>
             </tr>
-
           </thead>
 
           <tbody id="leaderboardBody">
-
             <tr>
-              <td colspan="5" class="empty-message">
-                Memuat data leaderboard...
-              </td>
+              <td colspan="5" class="empty">Menunggu database...</td>
             </tr>
-
           </tbody>
-
         </table>
+      </div>
+    </div>
 
+  </section>
+
+  <!-- BADGES -->
+  <section class="section" id="badges">
+
+    <div class="section-heading">
+      <div>
+        <h2>Achievement Badges</h2>
+        <p>Lencana penghargaan atas proses dan pencapaian santri.</p>
+      </div>
+    </div>
+
+    <div class="badge-grid">
+
+      <div class="badge-card">
+        <div class="badge-icon">📖</div>
+        <h3>Teladan Tilawah</h3>
+        <p>Apresiasi kualitas bacaan Al-Qur'an.</p>
       </div>
 
+      <div class="badge-card">
+        <div class="badge-icon">⭐</div>
+        <h3>Hafizh Cilik</h3>
+        <p>Apresiasi pencapaian hafalan.</p>
+      </div>
 
-      <!-- PESAN MOTIVASI -->
+      <div class="badge-card">
+        <div class="badge-icon">📅</div>
+        <h3>Istiqamah Hadir</h3>
+        <p>Apresiasi kedisiplinan dan kehadiran.</p>
+      </div>
 
-      <div class="student-note">
+      <div class="badge-card">
+        <div class="badge-icon">💚</div>
+        <h3>Sahabat Mushaf</h3>
+        <p>Apresiasi adab terhadap mushaf.</p>
+      </div>
 
-        🌱 <strong>Ingat, Santri Hebat!</strong>
+      <div class="badge-card">
+        <div class="badge-icon">🚩</div>
+        <h3>Penuh Semangat</h3>
+        <p>Apresiasi keaktifan mengikuti kegiatan.</p>
+      </div>
 
+      <div class="badge-card">
+        <div class="badge-icon">💡</div>
+        <h3>Pembelajar Aktif</h3>
+        <p>Apresiasi semangat belajar.</p>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-icon">🤝</div>
+        <h3>Sahabat Baik</h3>
+        <p>Apresiasi perilaku baik kepada sesama.</p>
+      </div>
+
+      <div class="badge-card">
+        <div class="badge-icon">🌱</div>
+        <h3>Pecinta Adab</h3>
+        <p>Apresiasi pembiasaan akhlak mulia.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="section" id="misi">
+
+    <div class="section-heading">
+      <div>
+        <h2>Misi Tahfizh</h2>
+        <p>Target kebaikan dan pencapaian bersama.</p>
+      </div>
+    </div>
+
+    <div class="mission-card">
+
+      <div class="mission-icon">📚</div>
+
+      <div class="mission-info">
+        <h3>Gerakan Mengumpulkan Poin Kebaikan</h3>
+
+        <p>
+          Setiap usaha santri dalam menghafal, murojaah,
+          menjaga adab, dan mengikuti kegiatan menjadi
+          bagian dari perjalanan bersama.
+        </p>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="missionProgress"></div>
+        </div>
+      </div>
+
+      <div class="mission-count" id="missionCount">0 poin</div>
+
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section class="section" id="panduan">
+
+    <div class="section-heading">
+      <div>
+        <h2>Panduan Achievement</h2>
+        <p>Bagaimana sistem penghargaan bekerja?</p>
+      </div>
+    </div>
+
+    <div class="guide-grid">
+
+      <div class="guide-card">
+        <span>⭐</span>
+        <h3>Kumpulkan Poin</h3>
+        <p>
+          Santri mendapatkan poin melalui kegiatan
+          dan pencapaian positif yang dicatat pengajar.
+        </p>
+      </div>
+
+      <div class="guide-card">
+        <span>🎖️</span>
+        <h3>Raih Badge</h3>
+        <p>
+          Badge menjadi bentuk apresiasi atas hafalan,
+          tilawah, adab, kedisiplinan, dan keaktifan.
+        </p>
+      </div>
+
+      <div class="guide-card">
+        <span>🏆</span>
+        <h3>Tumbuh Bersama</h3>
+        <p>
+          Leaderboard menjadi sarana motivasi
+          agar santri terus bersemangat dalam kebaikan.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <strong>TERAS TAHFIZH BANDUNG</strong><br>
+      Mengukir Karakter Imani Sedari Dini.
+    </div>
+
+    <div>
+      Leaderboard & Achievement System<br>
+      © 2026
+    </div>
+  </footer>
+
+</main>
+</div>
+
+<script>
+
+/* =====================================
+   KONFIGURASI GOOGLE APPS SCRIPT
+===================================== */
+
+const CONFIG = {
+  API_URL: "MASUKKAN_URL_WEB_APP_APPS_SCRIPT",
+  API_KEY: "MASUKKAN_API_KEY",
+  MISSION_TARGET: 10000
+};
+
+/* =====================================
+   DATA APLIKASI
+===================================== */
+
+const state = {
+  students: [],
+  gender: "IKHWAN",
+  loading: false
+};
+
+const numberFormat = new Intl.NumberFormat("id-ID");
+
+function formatNumber(value) {
+  return numberFormat.format(Number(value) || 0);
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  }[char]));
+}
+
+function normalizeGender(value) {
+  const v = String(value || "").toUpperCase().trim();
+
+  if (["IKHWAN","LAKI-LAKI","LAKI LAKI","L"].includes(v)) {
+    return "IKHWAN";
+  }
+
+  if (["AKHWAT","PEREMPUAN","P"].includes(v)) {
+    return "AKHWAT";
+  }
+
+  return v;
+}
+
+/* =====================================
+   MEMUAT DATABASE
+===================================== */
+
+async function loadLeaderboard() {
+
+  const errorBox = document.getElementById("errorBox");
+
+  if (
+    !CONFIG.API_URL ||
+    CONFIG.API_URL.includes("MASUKKAN_URL")
+  ) {
+    errorBox.innerHTML = `
+      <div class="error-message">
+        Tampilan website sudah siap.
+        Koneksi database belum diatur.
+        Masukkan URL Web App Apps Script pada CONFIG.
+      </div>
+    `;
+    return;
+  }
+
+  if (state.loading) return;
+
+  state.loading = true;
+
+  try {
+
+    const url =
+      CONFIG.API_URL +
+      "?action=leaderboard&key=" +
+      encodeURIComponent(CONFIG.API_KEY);
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+
+    const result = await response.json();
+
+    if (!result.success) {
+      throw new Error(result.message || "Database gagal dibaca.");
+    }
+
+    state.students = Array.isArray(result.data)
+      ? result.data
+      : [];
+
+    errorBox.innerHTML = "";
+
+    buildClassOptions();
+    render();
+
+  } catch (error) {
+
+    errorBox.innerHTML = `
+      <div class="error-message">
+        Gagal menghubungkan database.
+        Periksa URL Apps Script, izin Web App,
+        dan konfigurasi API.
         <br>
-
-        Peringkat bukanlah tujuan utama.
-
-        Yang terpenting adalah terus berusaha
-        memperbaiki bacaan, menambah hafalan,
-        menjaga adab, dan mencintai Al-Qur'an.
-
+        Detail: ${escapeHTML(error.message)}
       </div>
+    `;
 
-    </section>
+  } finally {
+    state.loading = false;
+  }
+}
 
+/* =====================================
+   FILTER KELAS
+===================================== */
 
-    <!-- ACHIEVEMENT BADGES -->
+function buildClassOptions() {
 
-    <section
-      class="section"
-      id="badges">
+  const select = document.getElementById("classFilter");
+  const previous = select.value;
 
-      <div class="section-heading">
+  const classes = [
+    ...new Set(
+      state.students
+        .filter(s =>
+          normalizeGender(s.jenis_kelamin) === state.gender
+        )
+        .map(s => String(s.kelas || "").trim())
+        .filter(Boolean)
+    )
+  ].sort();
 
-        <div>
+  select.innerHTML =
+    '<option value="">Semua Kelas</option>' +
+    classes.map(c =>
+      `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`
+    ).join("");
 
-          <p class="section-kicker">
-            COLLECTION OF ACHIEVEMENTS
-          </p>
+  if (classes.includes(previous)) {
+    select.value = previous;
+  }
+}
 
-          <h2>
-            Achievement Badges
-          </h2>
+/* =====================================
+   GANTI KATEGORI
+===================================== */
 
-          <p>
-            Koleksi penghargaan atas perjalanan
-            dan pencapaian setiap santri.
-          </p>
+function changeGender(gender) {
 
+  state.gender = gender;
+
+  document.getElementById("tabIkhwan")
+    .classList.toggle("active", gender === "IKHWAN");
+
+  document.getElementById("tabAkhwat")
+    .classList.toggle("active", gender === "AKHWAT");
+
+  document.getElementById("classFilter").value = "";
+
+  buildClassOptions();
+  render();
+}
+
+/* =====================================
+   FILTER DAN SORTING
+===================================== */
+
+function getFilteredStudents() {
+
+  const search = document
+    .getElementById("searchInput")
+    .value.toLowerCase().trim();
+
+  const selectedClass = document
+    .getElementById("classFilter")
+    .value;
+
+  return state.students
+    .filter(s =>
+      normalizeGender(s.jenis_kelamin) === state.gender
+    )
+    .filter(s =>
+      !selectedClass ||
+      String(s.kelas || "") === selectedClass
+    )
+    .filter(s =>
+      String(s.nama || "").toLowerCase().includes(search)
+    )
+    .sort((a,b) =>
+      Number(b.total_poin || 0) -
+      Number(a.total_poin || 0)
+    );
+}
+
+/* =====================================
+   RENDER DASHBOARD
+===================================== */
+
+function render() {
+
+  const students = getFilteredStudents();
+
+  const totalPoints = students.reduce(
+    (sum,s) => sum + Number(s.total_poin || 0),
+    0
+  );
+
+  const achievers = students.filter(
+    s => Number(s.total_poin || 0) > 0
+  ).length;
+
+  document.getElementById("totalStudents").textContent =
+    formatNumber(students.length);
+
+  document.getElementById("totalPoints").textContent =
+    formatNumber(totalPoints);
+
+  document.getElementById("topStudents").textContent =
+    formatNumber(achievers);
+
+  renderPodium(students);
+  renderTable(students);
+
+  const allPoints = state.students.reduce(
+    (sum,s) => sum + Number(s.total_poin || 0),
+    0
+  );
+
+  const progress = Math.min(
+    100,
+    allPoints / CONFIG.MISSION_TARGET * 100
+  );
+
+  document.getElementById("missionProgress").style.width =
+    progress + "%";
+
+  document.getElementById("missionCount").textContent =
+    formatNumber(allPoints) + " poin";
+}
+
+/* =====================================
+   PODIUM JUARA
+===================================== */
+
+function renderPodium(students) {
+
+  const podium = document.getElementById("podium");
+
+  if (!students.length) {
+    podium.innerHTML = `
+      <div class="loading">
+        Belum ada data santri untuk kategori ini.
+      </div>
+    `;
+    return;
+  }
+
+  const top = students.slice(0,3);
+
+  const ordered = top.length >= 3
+    ? [top[1],top[0],top[2]]
+    : top;
+
+  const medals = top.length >= 3
+    ? ["🥈","🥇","🥉"]
+    : ["🥇","🥈"];
+
+  podium.innerHTML = ordered.map((student,index) => {
+
+    const actualIndex = top.indexOf(student);
+
+    return `
+      <div class="podium-card ${actualIndex === 0 ? "first" : ""}">
+        <div class="medal">${medals[index]}</div>
+
+        <div class="podium-name">
+          ${escapeHTML(student.nama)}
         </div>
 
-        <span class="trophy-decoration">
-          🏅
-        </span>
-
-      </div>
-
-
-      <div
-        class="badge-grid"
-        id="badgeGrid">
-
-
-        <article class="badge-card">
-
-          <div class="badge-icon">📖</div>
-
-          <h3>Teladan Tilawah</h3>
-
-          <p>
-            Memiliki kualitas bacaan Al-Qur'an yang baik.
-          </p>
-
-          <span class="badge-rarity">
-            TILAWAH
-          </span>
-
-        </article>
-
-
-        <article class="badge-card">
-
-          <div class="badge-icon">⭐</div>
-
-          <h3>Hafizh Cilik</h3>
-
-          <p>
-            Mencapai target hafalan yang ditetapkan.
-          </p>
-
-          <span class="badge-rarity">
-            HAFALAN
-          </span>
-
-        </article>
-
-
-        <article class="badge-card">
-
-          <div class="badge-icon">📅</div>
-
-          <h3>Istiqamah Hadir</h3>
-
-          <p>
-            Konsisten mengikuti kegiatan pembelajaran.
-          </p>
-
-          <span class="badge-rarity">
-            ISTIQAMAH
-          </span>
-
-        </article>
-
-
-        <article class="badge-card">
-
-          <div class="badge-icon">💚</div>
-
-          <h3>Sahabat Mushaf</h3>
-
-          <p>
-            Menjaga dan merawat mushaf Al-Qur'an.
-          </p>
-
-          <span class="badge-rarity">
-            ADAB
-          </span>
-
-        </article>
-
-
-        <article class="badge-card">
-
-          <div class="badge-icon">🚩</div>
-
-          <h3>Penuh Semangat</h3>
-
-          <p>
-            Aktif mengikuti berbagai kegiatan.
-          </p>
-
-          <span class="badge-rarity">
-            AKTIVITAS
-          </span>
-
-        </article>
-
-
-        <article class="badge-card">
-
-          <div class="badge-icon">💡</div>
-
-          <h3>Pembelajar Aktif</h3>
-
-          <p>
-            Menunjukkan semangat dalam belajar.
-          </p>
-
-          <span class="badge-rarity">
-            BELAJAR
-          </span>
-
-        </article>
-
-
-        <article class="badge-card">
-
-          <div class="badge-icon">🤝</div>
-
-          <h3>Sahabat Baik</h3>
-
-          <p>
-            Suka membantu dan menyayangi teman.
-          </p>
-
-          <span class="badge-rarity">
-            AKHLAK
-          </span>
-
-        </article>
-
-
-        <article class="badge-card">
-
-          <div class="badge-icon">🌱</div>
-
-          <h3>Pecinta Adab</h3>
-
-          <p>
-            Menunjukkan adab dan akhlak terpuji.
-          </p>
-
-          <span class="badge-rarity">
-            AKHLAK
-          </span>
-
-        </article>
-
-
-      </div>
-
-
-      <div class="student-note">
-
-        🏅 Setiap santri memiliki kesempatan
-        untuk memperoleh seluruh lencana.
-
-        Penghargaan diberikan berdasarkan pencapaian,
-        bukan semata-mata berdasarkan peringkat.
-
-      </div>
-
-    </section>
-
-
-    <!-- MISI KELAS -->
-
-    <section
-      class="section"
-      id="misi">
-
-      <div class="mission-card">
-
-        <div>
-
-          <p class="section-kicker">
-            CLASS ADVENTURE
-          </p>
-
-          <h2>
-            Misi Bersama Kelas
-          </h2>
-
-          <h3>
-            Menuju Kelas Qur'ani
-          </h3>
-
-          <p>
-            Setiap hafalan dan usaha menjadi bagian
-            dari perjalanan besar kelas.
-          </p>
-
-
-          <div class="mission-info">
-
-            <span>🎯 Target: 10.000 Poin</span>
-
-            <span>🤝 Misi Kolaborasi</span>
-
-          </div>
-
-
-          <div class="mission-progress">
-
-            <div class="progress-track">
-
-              <div
-                class="progress-fill"
-                id="missionProgress">
-              </div>
-
-            </div>
-
-            <p id="missionText">
-              0 / 10.000 Poin
-            </p>
-
-          </div>
-
+        <div class="podium-class">
+          ${escapeHTML(student.kelas || "-")}
         </div>
 
-
-        <div class="treasure">
-          🎁
+        <div class="podium-points">
+          ${formatNumber(student.total_poin)} poin
         </div>
-
       </div>
+    `;
 
-    </section>
+  }).join("");
+}
 
+/* =====================================
+   TABEL LEADERBOARD
+===================================== */
 
-    <!-- PANDUAN -->
+function renderTable(students) {
 
-    <section
-      class="section"
-      id="panduan">
+  const body = document.getElementById("leaderboardBody");
 
-      <div class="section-heading">
+  if (!students.length) {
+    body.innerHTML = `
+      <tr>
+        <td colspan="5" class="empty">
+          Belum ada data santri.
+        </td>
+      </tr>
+    `;
+    return;
+  }
 
-        <div>
+  body.innerHTML = students.map((s,index) => {
 
-          <p class="section-kicker">
-            LEARNING JOURNEY
-          </p>
+    const points = Number(s.total_poin || 0);
 
-          <h2>
-            Panduan Perjalanan Santri
-          </h2>
+    let achievement = "🌱 Terus Bertumbuh";
 
-          <p>
-            Nilai yang menjadi bagian dari perjalanan santri.
-          </p>
+    if (points >= 1000) {
+      achievement = "🏆 Luar Biasa";
+    } else if (points >= 500) {
+      achievement = "⭐ Berprestasi";
+    } else if (points >= 100) {
+      achievement = "🎖️ Semangat";
+    }
 
-        </div>
+    return `
+      <tr>
+        <td class="rank">#${index + 1}</td>
 
-      </div>
-
-
-      <div class="stats-grid">
-
-
-        <article class="stat-card">
-
-          <div class="stat-icon gold">
-            📖
+        <td>
+          <div class="student-name">
+            ${escapeHTML(s.nama)}
           </div>
+        </td>
 
-          <div>
+        <td>${escapeHTML(s.kelas || "-")}</td>
 
-            <p>Hafalan</p>
+        <td class="points">
+          ${formatNumber(points)}
+        </td>
 
-            <h2>Hafizh</h2>
+        <td>${achievement}</td>
+      </tr>
+    `;
 
-            <small>
-              Semangat menambah hafalan.
-            </small>
+  }).join("");
+}
 
-          </div>
+/* =====================================
+   NAVIGASI
+===================================== */
 
-        </article>
+document.querySelectorAll(".nav-link").forEach(link => {
 
+  link.addEventListener("click", () => {
 
-        <article class="stat-card">
+    document.querySelectorAll(".nav-link")
+      .forEach(item => item.classList.remove("active"));
 
-          <div class="stat-icon green">
-            🎙️
-          </div>
+    link.classList.add("active");
 
-          <div>
+  });
 
-            <p>Tahsin</p>
+});
 
-            <h2>Mutqin</h2>
+/* =====================================
+   MULAI APLIKASI
+===================================== */
 
-            <small>
-              Memperbaiki kualitas bacaan.
-            </small>
+loadLeaderboard();
 
-          </div>
+/* Refresh data setiap 60 detik */
+setInterval(loadLeaderboard, 60000);
 
-        </article>
-
-
-        <article class="stat-card">
-
-          <div class="stat-icon blue">
-            🌿
-          </div>
-
-          <div>
-
-            <p>Adab</p>
-
-            <h2>Berakhlak</h2>
-
-            <small>
-              Menumbuhkan karakter Islami.
-            </small>
-
-          </div>
-
-        </article>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- FOOTER -->
-
-    <footer>
-
-      <div>
-
-        <p class="footer-brand">
-          TERAS TAHFIZH BANDUNG
-        </p>
-
-        <p>
-          Mengukir Karakter Imani Sedari Dini
-        </p>
-
-      </div>
-
-
-      <div>
-
-        <p>
-          © 2026 Teras Tahfizh Bandung
-        </p>
-
-        <p>
-          Generasi Qur'ani, Generasi Berkarakter.
-        </p>
-
-      </div>
-
-    </footer>
-
-
-  </main>
-
-</div>
-
-
-<!-- NOTIFIKASI -->
-
-<div
-  id="toast"
-  class="toast"
-  role="status"
-  aria-live="polite">
-</div>
-
-
-<!-- JAVASCRIPT UTAMA -->
-
-<script src="/script.js" defer></script>
+</script>
 
 </body>
 </html>
